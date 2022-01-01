@@ -15,6 +15,7 @@ allowing you to respond and reply to user interactions.
 | data | table | The raw data of the interaction. See [Interaction Data Structure](https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-object-resolved-data-structure) |
 | guild | Guild/nil | The Guild object the interaction happened at. Equivalent to `Client:getGuild(Interaction.guildId)`. |
 | guildId | string/nil | The Snowflake ID of the guild the interaction happened at, if any. |
+| locale | string | The user's client language and locale. |
 | member | member/nil | The member who interacted with the application in a guild. |
 | message | message/nil | The message the interaction was attached to. Currently only provided for components-based interactions. |
 | token | string | The interaction token. What allows you to responds to a specific interaction. This is a secret and shouldn't be exposed, if leaked anyone can send messages on behalf of your bot. |
