@@ -10,48 +10,47 @@ allowing you to respond and reply to user interactions.
 | Name | Type | Description |
 |-|-|-|
 | applicationId | string | A unique snowflake ID of the application. |
-| channel | channel/nil | The channel object of self.channelId. |
-| channelId | string | A snowflake ID of the channel the interaction was made in. Should always be provided, but keep in mind Discord flag it as optional for future-proofing. |
+| channel | channel/nil | The Channel object the interaction exists at. Equivalent to `Client:getChannel(Interaction.channelId)`. |
+| channelId | string | The Snowflake ID of the channel the interaction was made at. Should always be provided, but keep in mind Discord flags it as optional for future-proofing. |
 | data | table | The raw data of the interaction. See [Interaction Data Structure](https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-object-resolved-data-structure) |
-| guild | Guild/nil | The guild object of self.guildId if any. |
-| guildId | string/nil | A snowflake ID of the guild the interaction was made in if any. |
-| member | member/nil | The member who made the interaction if it was in guild. |
-| message | message/nil | The message the interaction was used on. Currently only for components-based interactions. |
-| token | string | The interaction token. What allows you to responds to a specific interaction. This is a secret and shouldn't be exposed, if leaked anyone can send messages on behalf of your bot |
+| guild | Guild/nil | The Guild object the interaction happened at. Equivalent to `Client:getGuild(Interaction.guildId)`. |
+| guildId | string/nil | The Snowflake ID of the guild the interaction happened at, if any. |
+| member | member/nil | The member who interacted with the application in a guild. |
+| message | message/nil | The message the interaction was attached to. Currently only provided for components-based interactions. |
+| token | string | The interaction token. What allows you to responds to a specific interaction. This is a secret and shouldn't be exposed, if leaked anyone can send messages on behalf of your bot. |
 | type | number | The Interaction type, see interactionType enum. |
-| user | member | The user who made the interaction, should exists always. |
-| version | string | The interaction version. (aka not useful at all) |
+| user | user | The User object of who interacted with the application, should always be available. |
+| version | string | The interaction version. (Currently not useful at all) |
 
 ## Methods
 
-### deleteReply(payload)
-
-| Parameter | Type |
-|-|-|
-| payload | table/string |
-
-Modifies a response message with the provided id, if no id was provided original response is modified instead.
-`payload` is raw Message-alike table, if string is provided it is treated as `content` field
-
-**Ephemeral Messages Cannot be Modified**
-
-*This method always makes an HTTP request.*
-
-**Returns:** Message
-
-----
-
-### editReply(payload, id)
+### deleteReply(id)
 
 | Parameter | Type | Optional |
 |-|-|:-:|
-| payload | table/string |  |
 | id | Message-ID-Resolvable | ✔ |
 
-Modifies a response message with the provided id, if no id was provided original response is modified instead.
-`payload` is raw Message-alike table, if string is provided it is treated as `content` field
+Deletes a previously sent response. If response `id` was not provided, original interaction response is deleted instead.
 
-**Ephemeral Messages Cannot be Modified**
+Returns `true` on success, otherwise `false, err`.
+Note: **Ephemeral messages cannot be deleted once sent.**
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
+
+### editReply(content, id)
+
+| Parameter | Type | Optional |
+|-|-|:-:|
+| content | table/string |  |
+| id | Message-ID-Resolvable | ✔ |
+
+Modifies a previously sent interaction response. If response `id` was not provided, initial interaction response is edited instead.
+
+Note: **Ephemeral messages cannot be modified once sent.**
 
 *This method always makes an HTTP request.*
 
@@ -65,9 +64,9 @@ Modifies a response message with the provided id, if no id was provided original
 |-|-|:-:|
 | id | Message-ID-Resolvable | ✔ |
 
-Returns a reply message with the provided id, if no id was provided the original response message is returned.
+Fetches a previously sent interaction response. If response `id` was not provided, the original interaction response is fetched instead.
 
-**Ephemeral Messages Cannot be Retrieved**
+Note: **Ephemeral messages cannot be retrieved once sent.**
 
 *This method always makes an HTTP request.*
 
@@ -75,22 +74,22 @@ Returns a reply message with the provided id, if no id was provided the original
 
 ----
 
-### reply(data, isEphemeral)
+### reply(content, isEphemeral)
 
 | Parameter | Type | Optional |
 |-|-|:-:|
-| data | string/table |  |
+| content | string/table |  |
 | isEphemeral | boolean | ✔ |
 
-Constructs a new reply to said interaction. If this is the first reply an initial one is sent,
-if previous reply was a deferred response, this will edit it to provided content,
-otherwise if previous reply is fully sent, this sends a followup response.
+Sends an interaction reply. An initial response is sent on first call of this,
+if an initial response was already sent a followup message is sent instead.
+If initial response was a deferred response, calling this will properly edit the deferred message.
 
-Returns may not be constant because blame Discord.
+Returns may not be consistent because blame Discord.
 
 *This method always makes an HTTP request.*
 
-**Returns:** ??
+**Returns:** TODO
 
 ----
 
@@ -100,31 +99,31 @@ Returns may not be constant because blame Discord.
 |-|-|:-:|
 | isEphemeral | boolean | ✔ |
 
-Constructs an initial response that's deferred.
-Deferred reply can only be an initial response, and when used it will basically send a message that says
-"Bot is thinking...", and once `:reply` is used again it will edit that message.
+Sends a deferred interaction reply.
+Deferred replies can only be sent as initial responses.
+A deferred reply displays "Bot is thinking..." to users, and once `:reply` is called again, deferred message will be edited.
 
-Returns the newly sent message (?).
+Returns `true` on success, otherwise `false, err`.
 
 *This method always makes an HTTP request.*
 
-**Returns:** Message
+**Returns:** boolean
 
 ----
 
-### update(data)
+### update(content)
 
 | Parameter | Type |
 |-|-|
-| data | table/string |
+| content | table/string |
 
-Responds to a component-based interaction by modifying the original bot's message. `msg` is similar to editReply.
+Responds to a component-based interaction by modifying the original bot's message the components were attached to.
 
-Returns the original modified bot message (?).
+Returns `true` on success, otherwise `false, err`.
 
 *This method always makes an HTTP request.*
 
-**Returns:** Message
+**Returns:** boolean
 
 ----
 
@@ -133,11 +132,11 @@ Returns the original modified bot message (?).
 Responds to a component-based interaction by acknowledging the interaction,
 where the next used `reply`/`update` methods will update the original bot message.
 
-Returns the original bot message (?).
+Returns `true` on success, otherwise `false, err`.
 
 *This method always makes an HTTP request.*
 
-**Returns:** Message
+**Returns:** boolean
 
 ----
 
