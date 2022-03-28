@@ -20,3 +20,4 @@ TODO
 ## List of Other Changes
 
 - API.lua: Add missing endpoints `createInteractionResponse`, `getWebhookMessage`, `deleteWebhookMessage`, `editWebhookMessage`.
+- API.lua: Patch `editMessage` to support files.

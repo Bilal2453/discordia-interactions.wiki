@@ -9,21 +9,36 @@ allowing you to respond and reply to user interactions.
 
 | Name | Type | Description |
 |-|-|-|
-| applicationId | string | A unique snowflake ID of the application. |
-| channel | channel/nil | The Channel object the interaction exists at. Equivalent to `Client:getChannel(Interaction.channelId)`. |
+| applicationId | string | The application's unique snowflake ID. |
+| channel | channel/nil | The Channel object the interaction exists at. Equivalent to `Client:getChannel(Interaction.channelId)`. Can be `GuildTextChannel` or `PrivateChannel`. |
 | channelId | string | The Snowflake ID of the channel the interaction was made at. Should always be provided, but keep in mind Discord flags it as optional for future-proofing. |
-| data | table | The raw data of the interaction. See [Interaction Data Structure](https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-object-resolved-data-structure) |
+| data | table | The raw data of the interaction. See [Interaction Data Structure](https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-object-resolved-data-structure). |
 | guild | Guild/nil | The Guild object the interaction happened at. Equivalent to `Client:getGuild(Interaction.guildId)`. |
 | guildId | string/nil | The Snowflake ID of the guild the interaction happened at, if any. |
-| locale | string | The user's client language and locale. |
+| guildLocale | string | The guild's preferred locale, if said interaction was executed in a guild. |
+| locale | string | The locale settings of the user who executed this interaction. |
 | member | member/nil | The member who interacted with the application in a guild. |
 | message | message/nil | The message the interaction was attached to. Currently only provided for components-based interactions. |
 | token | string | The interaction token. What allows you to responds to a specific interaction. This is a secret and shouldn't be exposed, if leaked anyone can send messages on behalf of your bot. |
-| type | number | The Interaction type, see interactionType enum. |
-| user | user | The User object of who interacted with the application, should always be available. |
+| type | number | The Interaction's type, see interactionType enum for info. |
+| user | user/nil | The User object of who interacted with the application, should always be available.. |
 | version | string | The interaction version. (Currently not useful at all) |
 
 ## Methods
+
+### autocomplete(choices)
+
+| Parameter | Type |
+|-|-|
+| choices | table |
+
+WIP. Usage of this method may change in the future.
+
+*This method always makes an HTTP request.*
+
+**Returns:** boolean
+
+----
 
 ### deleteReply(id)
 
@@ -87,10 +102,13 @@ if an initial response was already sent a followup message is sent instead.
 If initial response was a deferred response, calling this will properly edit the deferred message.
 
 Returns may not be consistent because blame Discord.
+On initial response, expect this to return a boolean value representing success otherwise `false, err`.
+To get the sent reply in that case use `Interaction:getReply()`.
+On followups and edits, this will return the sent/edited message, otherwise `false, err`.
 
 *This method always makes an HTTP request.*
 
-**Returns:** TODO
+**Returns:** boolean/Message
 
 ----
 
@@ -118,7 +136,7 @@ Returns `true` on success, otherwise `false, err`.
 |-|-|
 | content | table/string |
 
-Responds to a component-based interaction by modifying the original bot's message the components were attached to.
+Responds to a component-based interaction by editing the message that the component is attached to.
 
 Returns `true` on success, otherwise `false, err`.
 
@@ -130,8 +148,8 @@ Returns `true` on success, otherwise `false, err`.
 
 ### updateDeferred()
 
-Responds to a component-based interaction by acknowledging the interaction,
-where the next used `reply`/`update` methods will update the original bot message.
+Responds to a component-based interaction by acknowledging the interaction.
+Once `update` is called, the components message will be edited.
 
 Returns `true` on success, otherwise `false, err`.
 
