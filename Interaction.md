@@ -32,7 +32,11 @@ allowing you to respond and reply to user interactions.
 |-|-|
 | choices | table |
 
-WIP. Usage of this method may change in the future.
+Responds to an autocomplete interaction.
+`choices` is either a table that has `name` and `value` fields, or an array of said tables.
+For example: `{{name = "choice#1", value = "val1"}, {name = "choice#2", value = "val2"}}`.
+
+Returns `true` on success, otherwise `false, err`.
 
 *This method always makes an HTTP request.*
 
@@ -49,6 +53,7 @@ WIP. Usage of this method may change in the future.
 Deletes a previously sent response. If response `id` was not provided, original interaction response is deleted instead.
 
 Returns `true` on success, otherwise `false, err`.
+
 Note: **Ephemeral messages cannot be deleted once sent.**
 
 *This method always makes an HTTP request.*
@@ -64,7 +69,8 @@ Note: **Ephemeral messages cannot be deleted once sent.**
 | content | table/string |  |
 | id | Message-ID-Resolvable | ✔ |
 
-Modifies a previously sent interaction response. If response `id` was not provided, initial interaction response is edited instead.
+Modifies a previously sent interaction response.
+If response `id` was not provided, initial interaction response is edited instead.
 
 Note: **Ephemeral messages cannot be modified once sent.**
 
@@ -80,7 +86,8 @@ Note: **Ephemeral messages cannot be modified once sent.**
 |-|-|:-:|
 | id | Message-ID-Resolvable | ✔ |
 
-Fetches a previously sent interaction response. If response `id` was not provided, the original interaction response is fetched instead.
+Fetches a previously sent interaction response.
+If response `id` was not provided, the original interaction response is fetched instead.
 
 Note: **Ephemeral messages cannot be retrieved once sent.**
 
