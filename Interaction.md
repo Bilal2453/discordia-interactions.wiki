@@ -10,18 +10,18 @@ allowing you to respond and reply to user interactions.
 | Name | Type | Description |
 |-|-|-|
 | applicationId | string | The application's unique snowflake ID. |
-| channel | channel/nil | The Channel object the interaction exists at. Equivalent to `Client:getChannel(Interaction.channelId)`. Can be `GuildTextChannel` or `PrivateChannel`. |
+| channel | Channel/nil | The Channel object the interaction exists at. Equivalent to `Client:getChannel(Interaction.channelId)`. Can be `GuildTextChannel` or `PrivateChannel`. |
 | channelId | string | The Snowflake ID of the channel the interaction was made at. Should always be provided, but keep in mind Discord flags it as optional for future-proofing. |
 | data | table | The raw data of the interaction. See [Interaction Data Structure](https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-object-resolved-data-structure). |
 | guild | Guild/nil | The Guild object the interaction happened at. Equivalent to `Client:getGuild(Interaction.guildId)`. |
 | guildId | string/nil | The Snowflake ID of the guild the interaction happened at, if any. |
 | guildLocale | string | The guild's preferred locale, if said interaction was executed in a guild. |
 | locale | string | The locale settings of the user who executed this interaction. |
-| member | member/nil | The member who interacted with the application in a guild. |
-| message | message/nil | The message the interaction was attached to. Currently only provided for components-based interactions. |
+| member | Member/nil | The member who interacted with the application in a guild. |
+| message | Message/nil | The message the interaction was attached to. Currently only provided for components-based interactions. |
 | token | string | The interaction token. What allows you to responds to a specific interaction. This is a secret and shouldn't be exposed, if leaked anyone can send messages on behalf of your bot. |
 | type | number | The Interaction's type, see interactionType enum for info. |
-| user | user/nil | The User object of who interacted with the application, should always be available.. |
+| user | User/nil | The User object of who interacted with the application, should always be available.. |
 | version | string | The interaction version. (Currently not useful at all) |
 
 ## Methods
