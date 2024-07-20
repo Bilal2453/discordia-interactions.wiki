@@ -10,7 +10,7 @@ allowing you to respond and reply to user interactions.
 | Name | Type | Description |
 |-|-|-|
 | applicationId | string | The application's unique snowflake ID. |
-| channel | Channel/nil | The Channel object the interaction exists at. Equivalent to `Client:getChannel(Interaction.channelId)`. Can be `GuildTextChannel` or `PrivateChannel`. |
+| channel | Channel/nil | The Channel object the interaction exists at. Equivalent to `Client:getChannel(Interaction.channelId)`. Can be `GuildTextChannel`, `GuildVoiceChannel` or `PrivateChannel`. |
 | channelId | string | The Snowflake ID of the channel the interaction was made at. Should always be provided, but keep in mind Discord flags it as optional for future-proofing. |
 | data | table | The raw data of the interaction. See [Interaction Data Structure](https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-object-resolved-data-structure). |
 | guild | Guild/nil | The Guild object the interaction happened at. Equivalent to `Client:getGuild(Interaction.guildId)`. |
