@@ -33,21 +33,6 @@ that means, any object obtained with the Interaction may or may not have specifi
 
 ## Methods
 
-### __init(data, parent)
-
-| Parameter | Type |
-|-|-|
-| data | table |
-| parent | Client |
-
-
-
-*This method always makes an HTTP request.*
-
-**Returns:** 
-
-----
-
 ### autocomplete(choices)
 
 | Parameter | Type |
