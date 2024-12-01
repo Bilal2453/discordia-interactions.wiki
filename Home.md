@@ -10,7 +10,7 @@ Here are the things it patches into Discordia:
 
 ## New Enumerators
 
-- [[Enumerators]]
+- [[Enumerations]]
 
 ## New Events
 
