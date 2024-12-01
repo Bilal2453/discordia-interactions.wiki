@@ -4,20 +4,19 @@ discordia-interactions is a [Discordia](https://github.com/SinisterRectus/Discor
 
 Here are the things it patches into Discordia:
 
-## New Classes
+## Added functionality
+
+New classes
 
 - [[Interaction]]
 
-## New Enumerators
+New Fields
 
+- [[Events]]
 - [[Enumerations]]
-
-## New Events
-
-- [[interactionCreate]]
 
 ### List of Other Changes
 
 - API.lua: Add missing endpoints `createInteractionResponse`, `getWebhookMessage`, `deleteWebhookMessage`, `editWebhookMessage`.
 - API.lua: Patch `editMessage` to support files.
-- EventHandler.lua: Add `INTERACTION_CREATE`, patch `GUILD_CREATE` to support partial guilds.
+- EventHandler.lua: Add `INTERACTION_CREATE`, and patch `GUILD_CREATE` to support partial guilds.
