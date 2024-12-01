@@ -1,8 +1,6 @@
 # The Wiki
 
-discordia-interactions is a [Discordia](https://github.com/SinisterRectus/Discordia/) 2.x extension that injects and patches some classes and events which in turn provide you the capabilities of receiving and responding to any [Discord Interaction](https://discord.com/developers/docs/interactions/receiving-and-responding#interactions).
-
-Here are the things it patches into Discordia:
+discordia-interactions is an extension library that enables [Discordia](https://github.com/SinisterRectus/discordia) to receive and respond to [Discord Interactions](https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-response-object-interaction-callback-type).
 
 ## Added functionality
 
@@ -14,6 +12,10 @@ New Fields
 
 - [[Events]]
 - [[Enumerations]]
+
+## Topics
+
+- [[Extensions Developing]]
 
 ### List of Other Changes
 
