@@ -41,19 +41,64 @@ interaction:modal(my_modal)
 ```
 You can achieve this with `discordia_interactions.resolver.modal_resolvers`, for example:
 ```lua
-discordia_interactions.resolver.modal_resolvers.modals = function(content)
+
+table.insert(discordia_interactions.resolver.modal_resolvers, function(content)
   if isInstance(content, Modal) then
     return content:raw()
   elseif type(content) == 'table' and content.id and content.title then
     return Modal(content):raw()
   end
-end
+end)
 ```
+Note: you may also use the map portion of the table, but other extensions may override that.
 
 ### message_resolvers
 
-This is called on `Interaction.reply` and `Interaction.replyDeferred` in addition to the Discordia resolver.
+This is called on `Interaction.reply` and `Interaction.replyDeferred` in addition to the Discordia resolver. You are expected to return a raw [Message Structure](https://discord.com/developers/docs/resources/message#message-object).
 
 ### autocomplete_resolvers
 
-This is called on `Interaction.autocomplete(choices)`, you will receive user-provided `choices` and the resolver is expected to return a Raw Autocomplete Structure 
+This is called on `Interaction.autocomplete(choices)`, you will receive user-provided `choices`, the resolver is expected to return an [Autocomplete Response Structure](https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-response-object-autocomplete). See [Autocomplete](https://discord.com/developers/docs/interactions/application-commands#autocomplete) for more information.
+
+### modal_resolvers
+
+This is called on `Interaction.modal(modal)`, you will receive user-provided `modal`, the resolver is expected to return a [Modal Structure](https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-response-object-modal).
+
+## Wrapping resolved values
+
+It is also possible to run callbacks on the resolved value just before sending the request, this allows you to bypass whatever resolver has been used so you can always alter the final result.  You will be given the raw data, and you are not expected to return anything.
+
+For example, here is a code snippet to always set message content sent with `Interaction:reply`/`Interaction:replyDeferred` even if the user doesn't set it:
+```lua
+table.insert(discordia_interactions.resolver.message_wrappers, function(message)
+  if not message.content then
+    message.content = "Beep Boop!"
+  end
+end)
+```
+Note: you may also use the map portion of the table, but other extensions may override that.
+
+### message_wrappers
+
+Called on `Interaction:reply(message)`/`Interaction:replyDeferred(message)` just before sending the message request.
+
+Callback params:
+- `message` - The [Raw Message Object](https://discord.com/developers/docs/resources/message#message-object).
+
+### autocomplete_wrappers
+
+Called on `Interaction.autocomplete(choices)`.
+
+Callback params:
+- `choices` - [Autocomplete structure](https://discord.com/developers/docs/interactions/application-commands#autocomplete).
+
+### modal_wrappers
+
+Called on `Interaction.modal(modal)`.
+
+Callback params:
+- `modal` - [Modal Components Structure](https://discord.com/developers/docs/interactions/receiving-and-responding#interaction-response-object-modal).
+
+you will receive user-provided `modal`, the resolver is expected to return a [Text Input Components](https://discord.com/developers/docs/interactions/message-components#text-inputs) response.
+
+
